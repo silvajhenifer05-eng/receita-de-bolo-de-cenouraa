@@ -1,0 +1,374 @@
+/* ============================================================
+   Bolo de Cenoura — style.css
+   Paleta: laranja quente, marrom cacau, creme claro, texto escuro
+   Fontes: Playfair Display (títulos) + Lato (corpo)
+   ============================================================ */
+
+/* ---------- Reset & Base ---------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --orange:      #E8711A;
+  --orange-dark: #C45A0C;
+  --orange-light:#FDE8CC;
+  --brown:       #3E1C00;
+  --chocolate:   #6B3A1F;
+  --cream:       #FFF8F0;
+  --white:       #FFFFFF;
+  --text:        #2D1A0E;
+  --text-soft:   #6B5040;
+  --shadow:      0 4px 24px rgba(62, 28, 0, 0.12);
+  --radius:      16px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Lato', sans-serif;
+  font-size: 17px;
+  line-height: 1.75;
+  color: var(--text);
+  background-color: var(--cream);
+}
+
+/* ---------- Header ---------- */
+header {
+  background: linear-gradient(135deg, var(--orange-dark) 0%, var(--orange) 60%, #F5A94E 100%);
+  color: var(--white);
+  padding: 60px 24px 48px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='20' cy='20' r='2' fill='rgba(255,255,255,0.08)'/%3E%3C/svg%3E") repeat;
+  pointer-events: none;
+}
+
+.header-inner {
+  position: relative;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.header-tag {
+  display: inline-block;
+  background: rgba(255,255,255,0.2);
+  border: 1px solid rgba(255,255,255,0.35);
+  color: var(--white);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 4px 14px;
+  border-radius: 50px;
+  margin-bottom: 20px;
+}
+
+header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 6vw, 3.4rem);
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 16px;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.18);
+}
+
+header h1 em {
+  font-style: italic;
+  font-weight: 400;
+  font-size: 0.85em;
+  opacity: 0.92;
+}
+
+.header-sub {
+  font-size: 1rem;
+  font-weight: 300;
+  opacity: 0.88;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.header-strip {
+  height: 6px;
+  background: var(--brown);
+  margin-top: 40px;
+}
+
+/* ---------- Main & Layout ---------- */
+main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 20px 60px;
+}
+
+/* ---------- Hero Image ---------- */
+.hero-img-section {
+  margin: -2px 0 40px;
+}
+
+.img-frame {
+  position: relative;
+  border-radius: 0 0 var(--radius) var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.img-frame img {
+  width: 100%;
+  max-height: 420px;
+  object-fit: cover;
+  display: block;
+}
+
+.img-badge {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.img-badge span {
+  background: rgba(255,255,255,0.92);
+  color: var(--brown);
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 5px 14px;
+  border-radius: 50px;
+  backdrop-filter: blur(4px);
+  white-space: nowrap;
+}
+
+/* ---------- Content Grid ---------- */
+.content-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 28px;
+  align-items: start;
+  margin-bottom: 32px;
+}
+
+/* ---------- Cards ---------- */
+.card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 32px 28px;
+  box-shadow: var(--shadow);
+  border-top: 4px solid var(--orange);
+}
+
+.card h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  color: var(--orange-dark);
+  margin-bottom: 22px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card h2 .icon {
+  font-size: 1.3rem;
+}
+
+.card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  font-style: italic;
+  color: var(--chocolate);
+  margin: 20px 0 10px;
+  border-bottom: 1px dashed var(--orange-light);
+  padding-bottom: 6px;
+}
+
+/* ---------- Lists ---------- */
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+ul li {
+  padding: 7px 0 7px 22px;
+  position: relative;
+  border-bottom: 1px solid var(--cream);
+  font-size: 0.95rem;
+  color: var(--text);
+}
+
+ul li::before {
+  content: '▸';
+  position: absolute;
+  left: 0;
+  color: var(--orange);
+  font-size: 0.9rem;
+  top: 9px;
+}
+
+ul li:last-child {
+  border-bottom: none;
+}
+
+ol {
+  padding-left: 0;
+  counter-reset: step-counter;
+  list-style: none;
+}
+
+ol li {
+  counter-increment: step-counter;
+  padding: 10px 0 10px 46px;
+  position: relative;
+  border-bottom: 1px solid var(--cream);
+  font-size: 0.95rem;
+  color: var(--text);
+}
+
+ol li::before {
+  content: counter(step-counter);
+  position: absolute;
+  left: 0;
+  top: 10px;
+  width: 28px;
+  height: 28px;
+  background: var(--orange);
+  color: var(--white);
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+ol li:last-child {
+  border-bottom: none;
+}
+
+ol li strong {
+  color: var(--orange-dark);
+}
+
+/* ---------- Tip Section ---------- */
+.tip-section {
+  background: linear-gradient(135deg, var(--brown) 0%, var(--chocolate) 100%);
+  border-radius: var(--radius);
+  padding: 24px 32px;
+  margin-bottom: 32px;
+  box-shadow: var(--shadow);
+}
+
+.tip-inner {
+  max-width: 700px;
+  margin: 0 auto;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.tip-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #F5A94E;
+  white-space: nowrap;
+  padding-top: 2px;
+}
+
+.tip-inner p {
+  color: var(--orange-light);
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+/* ---------- CTA Button ---------- */
+.cta-section {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+#btnBomApetite {
+  background: linear-gradient(135deg, var(--orange) 0%, var(--orange-dark) 100%);
+  color: var(--white);
+  border: none;
+  border-radius: 50px;
+  padding: 16px 40px;
+  font-family: 'Lato', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(196, 90, 12, 0.4);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#btnBomApetite:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(196, 90, 12, 0.5);
+}
+
+#btnBomApetite:active {
+  transform: translateY(0);
+}
+
+/* ---------- Footer ---------- */
+footer {
+  background: var(--brown);
+  color: rgba(255,255,255,0.7);
+  text-align: center;
+  padding: 28px 20px;
+  font-size: 0.88rem;
+  line-height: 2;
+}
+
+footer p.footer-copy {
+  font-size: 0.78rem;
+  opacity: 0.5;
+}
+
+/* ---------- Responsividade ---------- */
+@media (max-width: 640px) {
+  header {
+    padding: 44px 20px 36px;
+  }
+
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    padding: 24px 20px;
+  }
+
+  .tip-inner {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .img-frame img {
+    max-height: 240px;
+  }
+
+  #btnBomApetite {
+    width: 100%;
+    justify-content: center;
+  }
+}
